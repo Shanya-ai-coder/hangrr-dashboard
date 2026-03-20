@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HangRr — Analytics Data Entry</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --orange:#E8652A;--orange-dark:#C44E18;--orange-light:#FDE8DC;--orange-xl:#FEF4EF;
+  --bg:#FBF8F5;--surface:#FFFFFF;--surface2:#F5F1ED;--surface3:#EDE8E2;
+  --text:#1C1510;--text2:#5C4E44;--muted:#9C8C82;
+  --border:rgba(120,80,50,0.1);--border2:rgba(120,80,50,0.18);
+  --green:#3A8C6E;--green-l:#E2F4EE;--green-dark:#2d7057;
+  --blue:#2A5A8C;--blue-l:#E2EEF4;
+  --radius:12px;--shadow:0 1px 3px rgba(100,50,20,0.07),0 4px 16px rgba(100,50,20,0.05);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;min-height:100vh;}
+
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;height:54px;display:flex;align-items:center;justify-content:space-between;}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:30px;height:30px;background:var(--orange);border-radius:8px;display:grid;place-items:center;}
+.logo-icon svg{width:17px;height:17px;}
+.logo-name{font-family:'Playfair Display',serif;font-size:17px;letter-spacing:-0.01em;}
+.badge{font-size:11px;background:var(--orange-light);border:1px solid rgba(232,101,42,.2);border-radius:20px;padding:3px 10px;color:var(--orange-dark);}
+
+.page{max-width:900px;margin:0 auto;padding:32px 28px 60px;}
+.page-title{font-family:'Playfair Display',serif;font-size:28px;letter-spacing:-0.02em;margin-bottom:6px;}
+.page-title em{color:var(--orange);font-style:italic;}
+.page-sub{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6;}
+
+/* HOW IT WORKS */
+.how-it-works{background:var(--green-l);border:1px solid rgba(58,140,110,.2);border-radius:var(--radius);padding:16px 18px;margin-bottom:24px;display:flex;gap:16px;align-items:flex-start;}
+.how-icon{font-size:20px;flex-shrink:0;margin-top:1px;}
+.how-text{font-size:13px;color:var(--green-dark);line-height:1.7;}
+.how-text strong{font-weight:500;}
+
+/* SHEET SETUP */
+.setup-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:20px;}
+.setup-title{font-size:14px;font-weight:500;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--orange-light);color:var(--orange-dark);font-size:11px;font-weight:500;display:grid;place-items:center;flex-shrink:0;}
+.sheet-url-row{display:flex;gap:8px;align-items:stretch;}
+.sheet-url-input{flex:1;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:9px 13px;outline:none;transition:border-color .14s;}
+.sheet-url-input:focus{border-color:var(--orange);background:#fff;}
+.btn{padding:9px 18px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .14s;border:none;white-space:nowrap;}
+.btn-primary{background:var(--orange);color:#fff;}
+.btn-primary:hover{background:var(--orange-dark);}
+.btn-secondary{background:var(--surface2);color:var(--text2);border:1px solid var(--border2);}
+.btn-secondary:hover{color:var(--text);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{background:var(--green-dark);}
+
+/* MANUAL ENTRY FORM */
+.platform-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:14px;}
+.plat-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.plat-icon{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:16px;flex-shrink:0;}
+.plat-name{font-size:14px;font-weight:500;}
+.plat-date{font-size:11px;color:var(--muted);margin-left:auto;}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.metric-field{display:flex;flex-direction:column;gap:5px;}
+.metric-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;}
+.metric-input{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:9px 11px;outline:none;transition:border-color .14s;text-align:right;}
+.metric-input:focus{border-color:var(--orange);background:#fff;}
+.metric-input::placeholder{color:var(--muted);font-weight:400;font-size:13px;}
+
+/* DATE PICKER */
+.date-row{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.date-label{font-size:13px;color:var(--text2);font-weight:500;}
+.date-input{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 12px;outline:none;transition:border-color .14s;}
+.date-input:focus{border-color:var(--orange);}
+
+/* SAVE BAR */
+.save-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;bottom:20px;margin-top:20px;}
+.save-status{font-size:13px;color:var(--muted);}
+.save-status.saved{color:var(--green);font-weight:500;}
+.save-status.saving{color:var(--orange);}
+.save-actions{display:flex;gap:8px;}
+
+/* HISTORY TABLE */
+.history-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:20px;}
+.history-title{font-size:14px;font-weight:500;margin-bottom:14px;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+thead th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:6px 10px;text-align:left;border-bottom:1px solid var(--border);}
+tbody td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text2);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--orange-xl);}
+.del-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:4px;}
+.del-btn:hover{background:var(--orange-light);color:var(--orange-dark);}
+
+/* SYNC STATUS */
+.sync-banner{display:none;background:var(--green-l);border:1px solid rgba(58,140,110,.2);border-radius:10px;padding:12px 16px;font-size:13px;color:var(--green-dark);margin-bottom:16px;align-items:center;gap:8px;}
+.sync-banner.show{display:flex;}
+
+@keyframes spin{to{transform:rotate(360deg);}}
+.spin{width:13px;height:13px;border:2px solid var(--orange-light);border-top-color:var(--orange);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:8px;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 22 22" fill="none"><path d="M11 5C11 3.9 10.1 3 9 3C7.9 3 7 3.9 7 5C7 6.3 8 7 9 7.5" stroke="white" stroke-width="1.7" stroke-linecap="round"/><path d="M9 7.5L11 9L3 15H19L11 9" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <span class="logo-name">HangRr</span>
+  </div>
+  <span class="badge">Manual Analytics Sync</span>
+</header>
+
+<div class="page">
+  <div class="page-title">Analytics <em>data entry</em></div>
+  <div class="page-sub">Enter your real numbers from each platform. Focus on new followers this week — the clearest growth signal at pre-launch stage. Takes 2 minutes per week.</div>
+
+  <div class="how-it-works">
+    <div class="how-icon">💡</div>
+    <div class="how-text">
+      <strong>How this works:</strong> Enter your numbers from each platform's native app (Instagram Insights, LinkedIn Analytics, etc.) → click Save → your HangRr analytics dashboard updates instantly with real data. No API needed. Every entry is stored in your browser so the history builds up over time.
+    </div>
+  </div>
+
+  <!-- SYNC BANNER -->
+  <div class="sync-banner" id="sync-banner">
+    ✓ Data saved! Your analytics dashboard will now show these real numbers.
+  </div>
+
+  <!-- DATE ROW -->
+  <div class="date-row">
+    <span class="date-label">Data for week of:</span>
+    <input type="date" class="date-input" id="entry-date" />
+  </div>
+
+  <!-- INSTAGRAM -->
+  <div class="platform-section">
+    <div class="plat-header">
+      <div class="plat-icon" style="background:#FDE8DC;">📸</div>
+      <div class="plat-name">Instagram</div>
+      <div class="plat-date">Find in: Instagram app → Professional Dashboard → Insights → Followers / Impressions</div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-field"><div class="metric-label">Followers</div><input class="metric-input" id="ig-followers" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">New followers</div><input class="metric-input" id="ig-reach" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Likes + Comments</div><input class="metric-input" id="ig-engagement" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Views / Impressions</div><input class="metric-input" id="ig-views" type="number" placeholder="0" /></div>
+    </div>
+  </div>
+
+  <!-- LINKEDIN -->
+  <div class="platform-section">
+    <div class="plat-header">
+      <div class="plat-icon" style="background:#E2EEF4;">💼</div>
+      <div class="plat-name">LinkedIn</div>
+      <div class="plat-date">Find in: LinkedIn Company Page → Analytics → Visitors / Impressions</div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-field"><div class="metric-label">Followers</div><input class="metric-input" id="li-followers" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">New followers</div><input class="metric-input" id="li-impressions" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Views / Impressions</div><input class="metric-input" id="li-views" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Engagements</div><input class="metric-input" id="li-engagement" type="number" placeholder="0" /></div>
+    </div>
+  </div>
+
+  <!-- TIKTOK -->
+  <div class="platform-section">
+    <div class="plat-header">
+      <div class="plat-icon" style="background:#e8e8e8;">🎵</div>
+      <div class="plat-name">TikTok</div>
+      <div class="plat-date">Find in: TikTok app → Analytics → Content → Video views</div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-field"><div class="metric-label">Followers</div><input class="metric-input" id="tt-followers" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">New followers</div><input class="metric-input" id="tt-views" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Likes</div><input class="metric-input" id="tt-likes" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Views / Impressions</div><input class="metric-input" id="tt-views2" type="number" placeholder="0" /></div>
+    </div>
+  </div>
+
+  <!-- FACEBOOK -->
+  <div class="platform-section">
+    <div class="plat-header">
+      <div class="plat-icon" style="background:#E8F0FD;">📘</div>
+      <div class="plat-name">Facebook</div>
+      <div class="plat-date">Find in: Facebook Page → Professional Dashboard → Reach / Impressions</div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-field"><div class="metric-label">Page likes</div><input class="metric-input" id="fb-likes" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">New followers</div><input class="metric-input" id="fb-reach" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Views / Impressions</div><input class="metric-input" id="fb-views" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Link clicks</div><input class="metric-input" id="fb-clicks" type="number" placeholder="0" /></div>
+    </div>
+  </div>
+
+  <!-- X / TWITTER -->
+  <div class="platform-section">
+    <div class="plat-header">
+      <div class="plat-icon" style="background:#E8F4FD;">🐦</div>
+      <div class="plat-name">X (Twitter)</div>
+      <div class="plat-date">Find in: X app → Post Analytics → Impressions</div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-field"><div class="metric-label">Followers</div><input class="metric-input" id="tw-followers" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">New followers</div><input class="metric-input" id="tw-impressions" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Views / Impressions</div><input class="metric-input" id="tw-views" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Retweets</div><input class="metric-input" id="tw-retweets" type="number" placeholder="0" /></div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="platform-section">
+    <div class="plat-header">
+      <div class="plat-icon" style="background:#E2F4EE;">📧</div>
+      <div class="plat-name">Newsletter (Beehiiv)</div>
+      <div class="plat-date">Find in: app.beehiiv.com → Posts → individual post stats</div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-field"><div class="metric-label">Subscribers</div><input class="metric-input" id="nl-subscribers" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">Open rate %</div><input class="metric-input" id="nl-openrate" type="number" placeholder="0" step="0.1" /></div>
+      <div class="metric-field"><div class="metric-label">Total opens (views)</div><input class="metric-input" id="nl-views" type="number" placeholder="0" /></div>
+      <div class="metric-field"><div class="metric-label">New this week</div><input class="metric-input" id="nl-new" type="number" placeholder="0" /></div>
+    </div>
+  </div>
+
+  <!-- SAVE BAR -->
+  <div class="save-bar">
+    <div class="save-status" id="save-status">Enter your numbers above and save</div>
+    <div class="save-actions">
+      <button class="btn btn-secondary" onclick="clearAll()">Clear all</button>
+      <button class="btn btn-primary" onclick="saveEntry()">Save this week's data →</button>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="history-card" id="history-card" style="display:none;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div class="history-title">Weekly data history</div>
+      <button class="btn btn-secondary" style="font-size:11px;padding:5px 12px;" onclick="exportCSV()">Export CSV</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Week</th>
+          <th>IG new followers</th>
+          <th>IG views</th>
+          <th>LI new followers</th>
+          <th>LI views</th>
+          <th>TikTok followers</th>
+          <th>TikTok views</th>
+          <th>Newsletter subs</th>
+          <th>Open rate</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="history-tbody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+// Load saved entries
+let entries = JSON.parse(localStorage.getItem('hangrr-analytics-entries') || '[]');
+
+// Set default date to today
+document.getElementById('entry-date').value = new Date().toISOString().split('T')[0];
+
+function getVal(id) { return parseInt(document.getElementById(id).value) || 0; }
+function getFlt(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+function saveEntry() {
+  const date = document.getElementById('entry-date').value;
+  if (!date) { alert('Please select a date.'); return; }
+
+  const entry = {
+    date,
+    ig:  { followers: getVal('ig-reach'), views: getVal('ig-views'), engagement: getVal('ig-engagement') },
+    li:  { followers: getVal('li-impressions'), views: getVal('li-views'), engagement: getVal('li-engagement') },
+    tt:  { followers: getVal('tt-views'), views: getVal('tt-views2'), likes: getVal('tt-likes') },
+    fb:  { likes: getVal('fb-likes'), followers: getVal('fb-reach'), views: getVal('fb-views'), engagement: getVal('fb-engagement') },
+    tw:  { followers: getVal('tw-followers'), views: getVal('tw-views'), likes: getVal('tw-likes'), retweets: getVal('tw-retweets') },
+    nl:  { subscribers: getVal('nl-subscribers'), openRate: getFlt('nl-openrate'), views: getVal('nl-views'), newSubs: getVal('nl-new') },
+    savedAt: new Date().toISOString()
+  };
+
+  // Replace existing entry for same date or add new
+  const existingIdx = entries.findIndex(e => e.date === date);
+  if (existingIdx >= 0) entries[existingIdx] = entry;
+  else entries.unshift(entry);
+
+  // Save to localStorage
+  localStorage.setItem('hangrr-analytics-entries', JSON.stringify(entries));
+
+  // Also save latest as the "current" data for the main dashboard
+  localStorage.setItem('hangrr-analytics-latest', JSON.stringify(entry));
+
+  // Show success
+  const banner = document.getElementById('sync-banner');
+  banner.classList.add('show');
+  setTimeout(() => banner.classList.remove('show'), 4000);
+
+  const status = document.getElementById('save-status');
+  status.textContent = `✓ Saved for week of ${formatDate(date)}`;
+  status.className = 'save-status saved';
+
+  renderHistory();
+}
+
+function clearAll() {
+  ['ig-followers','ig-reach','ig-engagement','ig-visits',
+   'li-followers','li-impressions','li-clicks','li-engagement',
+   'tt-followers','tt-views','tt-likes','tt-shares',
+   'fb-likes','fb-reach','fb-engagement','fb-clicks',
+   'tw-followers','tw-impressions','tw-likes','tw-retweets',
+   'nl-subscribers','nl-openrate','nl-clickrate','nl-new'
+  ].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('save-status').textContent = 'Enter your numbers above and save';
+  document.getElementById('save-status').className = 'save-status';
+}
+
+function deleteEntry(date) {
+  entries = entries.filter(e => e.date !== date);
+  localStorage.setItem('hangrr-analytics-entries', JSON.stringify(entries));
+  renderHistory();
+}
+
+function formatDate(d) {
+  return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function fmt(n) { return n >= 1000 ? (n/1000).toFixed(1) + 'k' : String(n); }
+
+function renderHistory() {
+  const card = document.getElementById('history-card');
+  if (!entries.length) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+
+  document.getElementById('history-tbody').innerHTML = entries.map(e => `
+    <tr>
+      <td style="font-weight:500;">${formatDate(e.date)}</td>
+      <td>${fmt(e.ig.followers)}</td>
+      <td>${fmt(e.ig.views||0)}</td>
+      <td>${fmt(e.li.followers)}</td>
+      <td>${fmt(e.li.views||0)}</td>
+      <td>${fmt(e.tt.followers)}</td>
+      <td>${fmt(e.tt.views||0)}</td>
+      <td>${fmt(e.nl.subscribers)}</td>
+      <td>${e.nl.openRate ? e.nl.openRate + '%' : '—'}</td>
+      <td><button class="del-btn" onclick="deleteEntry('${e.date}')">×</button></td>
+    </tr>
+  `).join('');
+}
+
+function exportCSV() {
+  const headers = ['Date','IG Followers','IG Reach','IG Engagement','LI Followers','LI Impressions','LI Clicks','TT Followers','TT Views','TT Likes','FB Likes','FB Reach','FB Engagement','Newsletter Subs','Open Rate %','Click Rate %'];
+  const rows = entries.map(e => [
+    e.date, e.ig.followers, e.ig.reach, e.ig.engagement,
+    e.li.followers, e.li.impressions, e.li.clicks,
+    e.tt.followers, e.tt.views, e.tt.likes,
+    e.fb.likes, e.fb.reach, e.fb.engagement,
+    e.nl.subscribers, e.nl.openRate, e.nl.clickRate
+  ].join(','));
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'hangrr-analytics.csv'; a.click();
+}
+
+// Load latest entry into form if exists
+const latest = JSON.parse(localStorage.getItem('hangrr-analytics-latest') || 'null');
+if (latest) {
+  document.getElementById('entry-date').value = latest.date;
+  document.getElementById('ig-followers').value = latest.ig.followers || '';
+  document.getElementById('ig-reach').value = latest.ig.reach || '';
+  document.getElementById('ig-engagement').value = latest.ig.engagement || '';
+  document.getElementById('ig-views').value = latest.ig.views || '';
+  document.getElementById('li-followers').value = latest.li.followers || '';
+  document.getElementById('li-impressions').value = latest.li.impressions || '';
+  document.getElementById('li-views').value = latest.li.views || '';
+  document.getElementById('li-engagement').value = latest.li.engagement || '';
+  document.getElementById('tt-followers').value = latest.tt.followers || '';
+  document.getElementById('tt-views').value = latest.tt.views || '';
+  document.getElementById('tt-likes').value = latest.tt.likes || '';
+  document.getElementById('tt-views2').value = latest.tt.views || '';
+  document.getElementById('fb-likes').value = latest.fb.likes || '';
+  document.getElementById('fb-reach').value = latest.fb.reach || '';
+  document.getElementById('fb-views').value = latest.fb.views || '';
+  document.getElementById('fb-clicks').value = latest.fb.clicks || '';
+  document.getElementById('tw-followers').value = latest.tw.followers || '';
+  document.getElementById('tw-impressions').value = latest.tw.impressions || '';
+  document.getElementById('tw-views').value = latest.tw.views || '';
+  document.getElementById('tw-retweets').value = latest.tw.retweets || '';
+  document.getElementById('nl-subscribers').value = latest.nl.subscribers || '';
+  document.getElementById('nl-openrate').value = latest.nl.openRate || '';
+  document.getElementById('nl-views').value = latest.nl.views || '';
+  document.getElementById('nl-new').value = latest.nl.newSubs || '';
+}
+
+renderHistory();
+</script>
+</body>
+</html>
